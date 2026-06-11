@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoTrack AI - Digital Re-Wilding Platform</title>
+  <!-- Google Fonts: Outfit & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Custom Styling -->
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <div class="app-container">
+    
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo-icon">🌱</div>
+        <div class="logo-text">
+          <h1>EcoTrack AI</h1>
+          <span>DIGITAL RE-WILDING PLATFORM</span>
+        </div>
+      </div>
+      
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item active" data-tab="dashboard">
+          <i data-lucide="layout-dashboard"></i>
+          <span>Dashboard</span>
+        </a>
+        <a href="#" class="nav-item" data-tab="afforestation">
+          <i data-lucide="trees"></i>
+          <span>Afforestation</span>
+        </a>
+        <a href="#" class="nav-item" data-tab="credits">
+          <i data-lucide="leaf"></i>
+          <span>Carbon Credits</span>
+        </a>
+        <a href="#" class="nav-item" data-tab="energy">
+          <i data-lucide="zap"></i>
+          <span>Energy</span>
+        </a>
+        <a href="#" class="nav-item" data-tab="community">
+          <i data-lucide="users"></i>
+          <span>Community</span>
+        </a>
+      </nav>
+      
+      <div class="sidebar-footer">
+        <a href="#" class="nav-item" id="settings-btn">
+          <i data-lucide="settings"></i>
+          <span>Settings</span>
+        </a>
+        <button class="btn-primary" id="open-calc-btn">
+          <i data-lucide="sprout"></i>
+          <span>Plant a Seed</span>
+        </button>
+      </div>
+    </aside>
+    
+    <!-- MAIN CONTENT AREA -->
+    <main class="main-content">
+      <header class="main-header">
+        <nav class="header-nav">
+          <a href="#" class="header-nav-item active">Analytics</a>
+          <a href="#" class="header-nav-item">Ecosystem</a>
+          <a href="#" class="header-nav-item">Portfolio</a>
+          <a href="#" class="header-nav-item">Insights</a>
+        </nav>
+        <div class="user-profile">
+          <div class="user-badge">
+            <i data-lucide="shield-check"></i>
+            <span>Guardian Lv. 12</span>
+          </div>
+          <div class="avatar">
+            <img src="https://api.dicebear.com/7.x/bottts/svg?seed=ecotrack" alt="User Avatar">
+          </div>
+        </div>
+      </header>
+          <!-- MAIN TAB SECTIONS -->
+      <div id="tab-dashboard" class="tab-section active">
+        <div class="dashboard-scrollable">
+          <!-- HERO ROW: TODAY'S FOOTPRINT -->
+          <section class="hero-card-container">
+            <div class="hero-card glass-panel">
+              <div class="hero-content">
+                <span class="sub-label">GLOBAL STEWARDSHIP</span>
+                <h2>Today's Carbon Footprint</h2>
+                
+                <div class="badge-grade" id="grade-badge">
+                  <i data-lucide="sparkles"></i>
+                  <span id="grade-text">Grade: A+ = Thriving Forest</span>
+                </div>
+              </div>
+              
+              <div class="hero-score-wrapper">
+                <div class="footprint-graphics">
+                  <div class="foot-silhouette foot-left">👣</div>
+                  <div class="foot-silhouette foot-right">👣</div>
+                </div>
+                <div class="score-display">
+                  <span class="score-number" id="score-val">0.4</span>
+                  <span class="score-unit">CO2e / KG</span>
+                </div>
+              </div>
+            </div>
+          </section>
+          
+          <!-- EMISSIONS CARDS GRID -->
+          <section class="metrics-grid">
+            <!-- Transport Card -->
+            <div class="metric-card glass-panel" data-category="transport">
+              <div class="card-icon-wrapper">
+                <i data-lucide="trees" class="icon-green"></i>
+              </div>
+              <h3>Transport</h3>
+              <p class="metric-status" id="status-transport">Lush Green Cluster</p>
+              <div class="progress-bar-container">
+                <div class="progress-bar bar-green" id="bar-transport" style="width: 10%;"></div>
+              </div>
+            </div>
+            
+            <!-- Electricity Card -->
+            <div class="metric-card glass-panel" data-category="electricity">
+              <div class="card-icon-wrapper">
+                <i data-lucide="zap" class="icon-mint"></i>
+              </div>
+              <h3>Electricity</h3>
+              <p class="metric-status" id="status-electricity">Solar Bloom Active</p>
+              <div class="progress-bar-container">
+                <div class="progress-bar bar-green" id="bar-electricity" style="width: 15%;"></div>
+              </div>
+            </div>
+            
+            <!-- Diet Card -->
+            <div class="metric-card glass-panel" data-category="diet">
+              <div class="card-icon-wrapper">
+                <i data-lucide="wheat" class="icon-gold"></i>
+              </div>
+              <h3>Diet</h3>
+              <p class="metric-status" id="status-diet">Blooming Garden</p>
+              <div class="progress-bar-container">
+                <div class="progress-bar bar-gold" id="bar-diet" style="width: 30%;"></div>
+              </div>
+            </div>
+            
+            <!-- Plastic Card -->
+            <div class="metric-card glass-panel" data-category="plastic">
+              <div class="card-icon-wrapper">
+                <i data-lucide="recycle" class="icon-teal"></i>
+              </div>
+              <h3>Plastic</h3>
+              <p class="metric-status" id="status-plastic">Waste Recovery Area</p>
+              <div class="progress-bar-container">
+                <div class="progress-bar bar-green" id="bar-plastic" style="width: 20%;"></div>
+              </div>
+            </div>
+          </section>
+          
+          <!-- FOREST GROWTH CARD -->
+          <section class="forest-growth-container">
+            <div class="growth-card glass-panel">
+              <div class="growth-header">
+                <div class="growth-header-text">
+                  <h2>My Forest</h2>
+                  <p>Visualizing your environmental impact through growth stages.</p>
+                </div>
+                <div class="growth-actions">
+                  <button class="icon-btn" id="open-achievements-btn" title="View Badges"><i data-lucide="shield"></i></button>
+                  <button class="icon-btn" id="open-history-btn" title="Detailed Analytics"><i data-lucide="bar-chart-3"></i></button>
+                </div>
+              </div>
+              
+              <div class="timeline-visual">
+                <div class="timeline-node" id="node-seedling" data-stage="seedling">
+                  <div class="node-icon"><i data-lucide="sprout"></i></div>
+                  <span>Seedling</span>
+                </div>
+                <div class="timeline-line" id="line-1"></div>
+                
+                <div class="timeline-node" id="node-plant" data-stage="plant">
+                  <div class="node-icon"><i data-lucide="leaf"></i></div>
+                  <span>Small Plant</span>
+                </div>
+                <div class="timeline-line" id="line-2"></div>
+                
+                <div class="timeline-node active" id="node-tree" data-stage="tree">
+                  <div class="node-icon"><i data-lucide="trees"></i></div>
+                  <span>Young Tree</span>
+                </div>
+                <div class="timeline-line" id="line-3"></div>
+                
+                <div class="timeline-node" id="node-forest" data-stage="forest">
+                  <div class="node-icon"><i data-lucide="palmtree"></i></div>
+                  <span>Mature Forest</span>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <!-- AFFORESTATION VIEW -->
+      <div id="tab-afforestation" class="tab-section">
+        <div class="growth-header-text" style="margin-bottom: 24px;">
+          <h2>Digital Afforestation Hub</h2>
+          <p>Support global reforestation efforts. Plant trees and track carbon offsets.</p>
+        </div>
+        <div class="section-grid">
+          <div class="project-card glass-panel">
+            <h3 class="project-title" style="margin-bottom: 8px;">Amazon Rainforest Sanctuary</h3>
+            <p style="font-size: 13px; color: var(--text-secondary); margin-bottom: 12px;">Restore canopy layers in Pará, Brazil. Direct wildlife protection.</p>
+            <div class="project-progress-wrapper">
+              <div class="progress-bar-container">
+                <div class="progress-bar bar-green" style="width: 65%;"></div>
+              </div>
+            </div>
+            <div class="project-stats" style="margin-bottom: 12px;">
+              <span>Goal: 10,000 Trees</span>
+              <span>Active: 6,520 planted</span>
+            </div>
+            <button class="btn-primary plant-tree-action" data-project="Amazon" style="width: 100%;">Plant a Tree (-15kg CO2)</button>
+          </div>
+          <div class="project-card glass-panel">
+            <h3 class="project-title" style="margin-bottom: 8px;">Borneo Corridors</h3>
+            <p style="font-size: 13px; color: var(--text-secondary); margin-bottom: 12px;">Reforest native peatlands to secure habitat for endangered Orangutans.</p>
+            <div class="project-progress-wrapper">
+              <div class="progress-bar-container">
+                <div class="progress-bar bar-green" style="width: 42%;"></div>
+              </div>
+            </div>
+            <div class="project-stats" style="margin-bottom: 12px;">
+              <span>Goal: 5,000 Trees</span>
+              <span>Active: 2,100 planted</span>
+            </div>
+            <button class="btn-primary plant-tree-action" data-project="Borneo" style="width: 100%;">Plant a Tree (-12kg CO2)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARBON CREDITS VIEW -->
+      <div id="tab-credits" class="tab-section">
+        <div class="growth-header-text" style="margin-bottom: 24px;">
+          <h2>Carbon Ledger & Credits</h2>
+          <p>Audit your carbon offsets and invest in verified green credits.</p>
+        </div>
+        <div class="glass-panel" style="padding: 24px; margin-bottom: 24px; display: flex; justify-content: space-between; align-items: center;">
+          <div>
+            <h3>Your Offset Balance</h3>
+            <p style="font-size: 32px; font-weight: bold; color: var(--accent-mint); margin-top: 8px;" id="user-credits-val">8.5 Credits</p>
+          </div>
+          <button class="btn-primary" id="buy-credits-btn"><i data-lucide="shopping-bag"></i> Buy Credits</button>
+        </div>
+        <h3>Offset History Log</h3>
+        <div class="glass-table-wrapper">
+          <table class="glass-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Transaction</th>
+                <th>Project Type</th>
+                <th>Amount (Credits)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>2026-06-10</td>
+                <td>Amazon Canopy Offset Purchase</td>
+                <td>Forestry</td>
+                <td>+5.0</td>
+              </tr>
+              <tr>
+                <td>2026-06-08</td>
+                <td>Solar Bloom Efficiency Reward</td>
+                <td>Energy</td>
+                <td>+2.5</td>
+              </tr>
+              <tr>
+                <td>2026-06-01</td>
+                <td>Stewardship Level Bonus</td>
+                <td>Platform Reward</td>
+                <td>+1.0</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ENERGY GRID VIEW -->
+      <div id="tab-energy" class="tab-section">
+        <div class="growth-header-text" style="margin-bottom: 24px;">
+          <h2>Energy Optimization</h2>
+          <p>Monitor household solar efficiency and power grid integrations.</p>
+        </div>
+        <div class="section-grid">
+          <div class="project-card glass-panel">
+            <h3>Household Efficiency</h3>
+            <p class="metric-status">Solar Bloom Active</p>
+            <div class="progress-bar-container">
+              <div class="progress-bar bar-green" style="width: 85%;"></div>
+            </div>
+            <p style="font-size: 13px; color: var(--text-secondary); margin-top: 8px;">Your solar array is running at peak capacity (4.2 kW output). Zero battery drain.</p>
+          </div>
+          <div class="project-card glass-panel">
+            <h3>Renewable Grid Flow</h3>
+            <p class="metric-status">Power Grid Balanced</p>
+            <div class="progress-bar-container">
+              <div class="progress-bar bar-green" style="width: 60%;"></div>
+            </div>
+            <p style="font-size: 13px; color: var(--text-secondary); margin-top: 8px;">Carbon intensity of grid connection: 104g CO2/kWh. Offsets active.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- COMMUNITY VIEW -->
+      <div id="tab-community" class="tab-section">
+        <div class="growth-header-text" style="margin-bottom: 24px;">
+          <h2>Stewardship Leaderboard</h2>
+          <p>Compare growth stages with other Guardians across the EcoTrack Network.</p>
+        </div>
+        <div class="leaderboard-list">
+          <div class="leaderboard-item glass-panel">
+            <div class="leaderboard-profile">
+              <div class="rank-badge rank-1">1</div>
+              <div>
+                <strong>GreenSprout_42</strong>
+                <div style="font-size: 11px; color: var(--text-muted);">Guardian Lv. 25 • Mature Forest</div>
+              </div>
+            </div>
+            <span class="leaderboard-score">452 kg Saved</span>
+          </div>
+          <div class="leaderboard-item glass-panel">
+            <div class="leaderboard-profile">
+              <div class="rank-badge">2</div>
+              <div>
+                <strong>SolarWarden</strong>
+                <div style="font-size: 11px; color: var(--text-muted);">Guardian Lv. 18 • Young Tree</div>
+              </div>
+            </div>
+            <span class="leaderboard-score">310 kg Saved</span>
+          </div>
+          <div class="leaderboard-item glass-panel" style="border-color: var(--accent-mint);">
+            <div class="leaderboard-profile">
+              <div class="rank-badge" style="background: rgba(92, 219, 181, 0.25);">3</div>
+              <div>
+                <strong id="leaderboard-profile-name">TerraGuardian (You)</strong>
+                <div style="font-size: 11px; color: var(--accent-mint);">Guardian Lv. 12 • Seedling</div>
+              </div>
+            </div>
+            <span class="leaderboard-score" id="leaderboard-user-score">18.4 kg Saved</span>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- RIGHT COACH SIDEBAR -->
+    <aside class="coach-sidebar">
+      <div class="coach-header">
+        <span class="badge-title">SUSTAINABILITY COACH</span>
+      </div>
+      
+      <!-- Coach Image/Creature Card -->
+      <div class="coach-media-card glass-panel">
+        <img src="forest_spirit.png" alt="Forest Spirit Coach" class="coach-avatar-img">
+      </div>
+      
+      <!-- Dynamic Coach Advice -->
+      <div class="coach-bubble-container">
+        <div class="coach-bubble">
+          <p id="coach-message">"The forest is breathing better today because of you."</p>
+        </div>
+      </div>
+      
+      <!-- Insights List -->
+      <div class="coach-insights-section">
+        <h3>Coach Insights</h3>
+        <ul class="insights-list" id="insights-list">
+          <li>
+            <i data-lucide="check-circle-2" class="insight-checked"></i>
+            <span>Energy usage dropped by 12% today.</span>
+          </li>
+          <li>
+            <i data-lucide="check-circle-2" class="insight-checked"></i>
+            <span>Plant-based choices saved 2kg CO2.</span>
+          </li>
+          <li>
+            <i data-lucide="clock" class="insight-pending"></i>
+            <span>New "Rainwater Recovery" goal available.</span>
+          </li>
+        </ul>
+      </div>
+      
+      <div class="coach-action">
+        <button class="btn-secondary" id="ask-coach-btn">
+          <span>Ask the Spirit Guide</span>
+        </button>
+      </div>
+    </aside>
+    
+  </div>
+
+  <!-- FLOATING FOOTER -->
+  <footer class="app-footer">
+    <div class="footer-logo">
+      <h2>EcoTrack AI</h2>
+      <p>© 2026 EcoTrack AI. Deeply Rooted in Sustainability.</p>
+    </div>
+    <div class="footer-links">
+      <a href="#" class="info-link" data-article="privacy">Privacy Policy</a>
+      <a href="#" class="info-link" data-article="terms">Terms of Growth</a>
+      <a href="#" class="info-link" data-article="ethics">Ethical Framework</a>
+      <a href="#" class="info-link" data-article="ledger">Carbon Ledger</a>
+    </div>
+  </footer>
+
+  <!-- CALCULATOR MODAL DRAWER -->
+  <div class="drawer-overlay" id="calc-drawer">
+    <div class="drawer-content glass-panel">
+      <div class="drawer-header">
+        <h2>Seed Carbon Footprint Calculator</h2>
+        <button class="close-btn" id="close-calc-btn"><i data-lucide="x"></i></button>
+      </div>
+      
+      <form class="calc-form" id="calc-form">
+        <div class="form-group">
+          <label for="transport_mode">Transport Mode</label>
+          <div class="custom-select-wrapper">
+            <select id="transport_mode" name="transport_mode" required>
+              <option value="walk">Walking (0g CO2/km)</option>
+              <option value="bike">Bicycling (0g CO2/km)</option>
+              <option value="train">Train (41g CO2/km)</option>
+              <option value="bus">Bus (105g CO2/km)</option>
+              <option value="car" selected>Car (192g CO2/km)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="distance_km">Commute Distance (km)</label>
+          <input type="number" id="distance_km" name="distance_km" min="0" step="0.1" value="20" required>
+        </div>
+
+        <div class="form-group">
+          <label for="electricity_kwh">Electricity Consumed (kWh)</label>
+          <input type="number" id="electricity_kwh" name="electricity_kwh" min="0" step="0.1" value="8" required>
+        </div>
+
+        <div class="form-group">
+          <label for="diet">Daily Diet Profile</label>
+          <div class="custom-select-wrapper">
+            <select id="diet" name="diet" required>
+              <option value="vegan">Vegan (Low Impact)</option>
+              <option value="vegetarian">Vegetarian (Medium Impact)</option>
+              <option value="non_vegetarian" selected>Non-Vegetarian (High Impact)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="plastic_usage">Plastic Waste Generation</label>
+          <div class="custom-select-wrapper">
+            <select id="plastic_usage" name="plastic_usage" required>
+              <option value="low">Low (Zero-Waste focus)</option>
+              <option value="medium" selected>Medium (Standard usage)</option>
+              <option value="high">High (Single-use intensive)</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-primary form-submit" id="submit-calc-btn">
+          <i data-lucide="calculator"></i>
+          <span>Calculate Impact</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- POPUP MODAL: INFORMATIONAL ARTICLES -->
+  <div class="modal-overlay" id="info-modal">
+    <div class="modal-box glass-panel">
+      <div class="modal-header">
+        <h2 id="info-modal-title">Ethical Framework</h2>
+        <button class="close-btn" id="close-info-modal-btn"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body" id="info-modal-body" style="white-space: pre-wrap;">
+        <!-- Filled dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- POPUP MODAL: SETTINGS -->
+  <div class="modal-overlay" id="settings-modal">
+    <div class="modal-box glass-panel">
+      <div class="modal-header">
+        <h2>EcoTrack Platform Settings</h2>
+        <button class="close-btn" id="close-settings-modal-btn"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body">
+        <form class="calc-form" id="settings-form">
+          <div class="form-group">
+            <label for="settings-baseline">Daily Target Baseline Carbon (kg CO2e)</label>
+            <input type="number" id="settings-baseline" value="16.0" min="5" max="100" step="0.5">
+            <p style="font-size: 11px; color: var(--text-muted); margin-top: 4px;">Standard value is 16.0kg. Used for eco ratings comparisons.</p>
+          </div>
+          <div class="form-group">
+            <label for="settings-username">Guardian Profile Name</label>
+            <input type="text" id="settings-username" value="TerraGuardian">
+          </div>
+          <button type="submit" class="btn-primary" style="width: 100%;">Save Configuration</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- POPUP MODAL: ACHIEVEMENTS / BADGES -->
+  <div class="modal-overlay" id="achievements-modal">
+    <div class="modal-box glass-panel">
+      <div class="modal-header">
+        <h2>Guardian Achievements & Badges</h2>
+        <button class="close-btn" id="close-achievements-btn"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body">
+        <p style="margin-bottom: 16px;">Earn badges by maintaining low carbon grades. Current progress:</p>
+        <div style="display: flex; flex-direction: column; gap: 12px;" id="badges-container">
+          <!-- Filled dynamically based on grade -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- POPUP MODAL: CALCULATION HISTORY LOGS -->
+  <div class="modal-overlay" id="history-modal">
+    <div class="modal-box glass-panel" style="max-width: 760px;">
+      <div class="modal-header">
+        <h2>Stewardship Calculation Ledger</h2>
+        <button class="close-btn" id="close-history-btn"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body">
+        <p>A history of all logs recorded in this workspace SQLite database. Most recent logs shown first.</p>
+        <div class="glass-table-wrapper">
+          <table class="glass-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Commute</th>
+                <th>Grid</th>
+                <th>Diet</th>
+                <th>Plastic</th>
+                <th>Total (kg)</th>
+                <th>Grade</th>
+              </tr>
+            </thead>
+            <tbody id="history-table-body">
+              <!-- Dynamically populated from backend -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST ALERTS SYSTEM -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Application Logic -->
+  <script src="app.js"></script>
+</body>
+</html>
